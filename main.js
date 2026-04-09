@@ -1,6 +1,7 @@
 let startTime;
 let interval;
 let minutesToAlert = 1;
+let minutesToAdrenaline = 2;
 
 let btn = document.querySelector('.btn');
 
@@ -35,11 +36,24 @@ function startTimer(){
 
         if (minutes === minutesToAlert && seconds === 0) {
             document.body.style.backgroundColor = '#' + Math.floor(Math.random() * 16777215).toString(16);
-            minutesToAlert++;
+            minutesToAlert += 2; 
             console.log(minutesToAlert)
             let logAlert = document.createElement('li');
-            logAlert.textContent = `Alerta: Troca de massagista!`;
+            logAlert.textContent += `Troca de massagista: ${new Date().toLocaleTimeString()}`;
             logList.appendChild(logAlert);
+
+            changeMassagist();
+        }
+
+        if (minutes === minutesToAdrenaline && seconds === 0){
+            document.body.style.backgroundColor = 'red';
+            minutesToAdrenaline += 2;
+
+            let logAdrenaline = document.createElement('li');
+            logAdrenaline.textContent = `Adrenalina (1mg): ${new Date().toLocaleTimeString()}`;
+            logList.appendChild(logAdrenaline);
+
+            applyAdrenaline();
         }
     }, 10);
 
@@ -57,6 +71,7 @@ function stopTimer(){
     let minute = document.querySelector('.minute');
     let second = document.querySelector('.second');
     let millisecond = document.querySelector('.millisecond');
+
     minute.textContent = '00';
     second.textContent = '00';
     millisecond.textContent = '000';
@@ -68,9 +83,21 @@ function stopTimer(){
 }
 
 function changeMassagist(){
-    let minute = document.querySelector('.minute');
+    let alert = document.querySelector('.alert');
+    alert.style.display = 'block';
+    alert.textContent = 'Trocar massagista!';
 
-    if (minute.textContent === '02') {
-        alert('Troque de massagista!');
-    }
+    setTimeout(() => {
+        alert.style.display = 'none';
+    }, 6000);
+}
+
+function applyAdrenaline(){
+    let alert = document.querySelector('.alert');
+    alert.style.display = 'block';
+    alert.textContent = 'Aplicar adrenalina!';
+
+    setTimeout(() => {
+        alert.style.display = 'none';
+    }, 6000);
 }
